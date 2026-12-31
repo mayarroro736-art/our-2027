@@ -1,370 +1,374 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>our-2027 · إلى خالد</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    width: 100%; height: 100%; overflow: hidden;
-    background: #070816; color: #f7f5ff;
-    font-family: "Tajawal", "Cairo", sans-serif;
-    touch-action: pan-y;
-  }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
-  .ui {
-    position: fixed; inset: 0; z-index: 2; pointer-events: none;
-    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-    padding: 18px;
-  }
-  .top {
-    background: rgba(15, 18, 38, 0.72); border: 1px solid rgba(255,255,255,0.16);
-    padding: 7px 16px; border-radius: 999px; color: #f7d99c; font-size: 0.9rem;
-  }
-  .card {
-    pointer-events: auto;
-    width: min(720px, 94vw); max-height: 74vh; overflow-y: auto;
-    background: rgba(14, 16, 34, 0.76); border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 26px; padding: 26px; text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.55);
-  }
-  .card.ghost {
-    pointer-events: none; background: rgba(14, 16, 34, 0.28);
-    max-height: none; overflow: visible; width: min(560px, 92vw); padding: 16px 20px;
-  }
-  .year { font-size: clamp(2.8rem, 8vw, 4.6rem); font-weight: 800; color: #f7d99c; line-height: 1.05; }
-  .title { font-size: clamp(1.4rem, 3.5vw, 2rem); color: #ff9eb5; margin: 6px 0 14px; }
-  .letter { text-align: right; line-height: 2; font-size: 1.06rem; }
-  .letter p { margin-bottom: 12px; }
-  .wishes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 11px; text-align: right; }
-  .wish {
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 16px; padding: 14px; line-height: 1.75; transition: all 0.25s ease;
-  }
-  .wish.pulled {
-    border-color: rgba(247,217,156,0.75);
-    background: rgba(247,217,156,0.12);
-  }
-  .form { display: flex; flex-direction: column; gap: 10px; text-align: right; margin-top: 10px; }
-  .form input, .form textarea {
-    width: 100%; padding: 10px 12px; border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.2); background: rgba(6,7,18,0.65); color: #fff; font-family: inherit;
-  }
-  .form button {
-    align-self: flex-start; padding: 9px 20px; border-radius: 999px; cursor: pointer;
-    border: 1px solid #f7d99c; background: rgba(247,217,156,0.22); color: #fff; font-family: inherit;
-  }
-  .mems { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; text-align: right; }
-  .mem { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 12px; line-height: 1.65; }
-
-  .seal-wrap {
-    margin: 18px auto 8px;
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-  }
-  .seal {
-    width: 132px; height: 132px; border-radius: 50%;
-    border: 2px solid rgba(247, 217, 156, 0.75);
-    background: radial-gradient(circle at 30% 30%, rgba(255, 158, 181, 0.35), rgba(14, 16, 34, 0.85));
-    color: #fff6dc; font-size: 2.4rem;
-    display: grid; place-items: center;
-    cursor: pointer; user-select: none;
-    box-shadow: 0 0 36px rgba(255, 158, 181, 0.28);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .seal:active { transform: scale(0.92); }
-  .seal.opened {
-    border-color: #ff9eb5;
-    box-shadow: 0 0 48px rgba(247, 217, 156, 0.55);
-  }
-  .gift-reveal {
-    margin-top: 14px;
-    border: 1px solid rgba(255, 158, 181, 0.45);
-    border-radius: 22px;
-    padding: 22px 18px;
-    background: radial-gradient(circle at top, rgba(255, 158, 181, 0.18), rgba(12, 14, 30, 0.65));
-    line-height: 2;
-  }
-
-  .ending-box {
-    padding: 36px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-  }
-  .love-big {
-    font-size: clamp(3.6rem, 12vw, 6.2rem);
-    font-weight: 800;
-    color: #ff9eb5;
-    line-height: 1.1;
-    text-shadow: 0 0 34px rgba(255, 158, 181, 0.45);
-  }
-  .ending-line {
-    font-size: clamp(1.1rem, 2.8vw, 1.45rem);
-    color: #f7d99c;
-    text-align: center;
-    line-height: 2;
-    max-width: 34ch;
-  }
-
-  .hint {
-    background: rgba(15, 18, 38, 0.68); border: 1px solid rgba(255,255,255,0.14);
-    padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; color: #ddd;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لخالد — 2027</title>
+  <style>
+    :root {
+      --bg1: #0b0d17;
+      --bg2: #19152b;
+      --gold: #f7d99c;
+      --cream: #fff6dc;
+      --card: rgba(255, 246, 220, 0.08);
+      --border: rgba(247, 217, 156, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
+      color: var(--cream);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      overflow-x: hidden;
+      touch-action: pan-y;
+    }
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .app {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 16px 26px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--gold);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 999px;
+      background: rgba(255,246,220,0.25);
+      border: none; padding: 0; cursor: pointer;
+    }
+    .dot.active { width: 22px; background: var(--gold); }
+    .card {
+      margin: auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px 18px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+    h1, h2 { margin: 0 0 10px; text-align: center; }
+    p.lead { margin: 0 0 18px; text-align: center; color: var(--gold); font-size: 14px; }
+    .petals {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .petal-btn {
+      background: rgba(255,246,220,0.09);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .petal-btn.open {
+      background: rgba(247,217,156,0.22);
+      border-color: var(--gold);
+    }
+    .wish-box {
+      margin-top: 12px;
+      min-height: 54px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(0,0,0,0.25);
+      border: 1px dashed var(--border);
+      text-align: center;
+      font-size: 14px;
+    }
+    .row { display: flex; gap: 8px; margin-bottom: 10px; }
+    input, textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.3);
+      color: var(--cream);
+      padding: 10px 12px;
+      font-family: inherit;
+    }
+    button.primary {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      background: var(--gold);
+      color: #19130b;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .memories { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow: auto; }
+    .mem {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,246,220,0.07);
+      border: 1px solid rgba(247,217,156,0.2);
+      font-size: 14px;
+    }
+    .seal-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .seal {
+      width: 112px; height: 112px; border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, #8d2438, #4b0f1b);
+      color: var(--cream);
+      font-size: 16px; font-weight: 700;
+      cursor: pointer;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .nav button {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,246,220,0.08);
+      color: var(--cream);
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div class="ui">
-  <div class="top" id="top">٢٠ ديسمبر ٢٠٢٦ → 2027 · خالد (1 / 7)</div>
-  <div class="card ghost" id="card"></div>
-  <div class="hint" id="hint">اسحب يمين/يسار أو المس الحواف للتنقل</div>
-</div>
+  <canvas id="fx"></canvas>
+  <div class="app" id="app">
+    <div class="topbar">
+      <span id="pageLabel">1 / 5</span>
+      <div class="dots" id="dots"></div>
+      <span>اسحب يمين/يسار</span>
+    </div>
 
-<script>
-const canvas = document.getElementById('c');
-const ctx = canvas.getContext('2d');
-let W = 0, H = 0;
+    <div class="card" id="card"></div>
 
-function fit() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-fit();
-window.addEventListener('resize', fit);
+    <div class="nav">
+      <button id="prevBtn" type="button">السابق</button>
+      <button id="nextBtn" type="button">التالي</button>
+    </div>
+  </div>
 
-const TOTAL_PAGES = 7;
-const GIFT_GOAL = 5;
-let page = 0;
-let giftClicks = 0;
-let toast = 'اسحب بتلة من الزنبق حبة حبة لتظهر أمنيتها';
-let sway = 0;
+  <script>
+    // ====== عدّلي النصوص والبيانات هنا ======
+    const PARTNER_NAME = "خالد";
+    const ENDING_DATE = "1/1/2026";
+    const AUDIO_SRC = "song-clip.mp3";
+    const CLOSING_LINE = "لكل سنة وأنا أختارك من جديد";
+    const LYRICS_PART = `«وأقول لك كل عام وأنت حبيبي، الله لا يغيّر عليك وعليّا<br>يا جعل قلبك دوم حظ ونصيب»`;
 
-const wishTexts = [
-  'أتمنى يجي يوم نلتفت فيه لكل هالسنين ونبتسم',
-  'أتمنى نعيش تفاصيل كثيرة تستحق إنها تنحفظ بقلوبنا',
-  'إننا نحقق أشياء كثيرة مع بعض، ونحتفل حتى بأصغر إنجازاتنا',
-  'إن حبنا يكبر مع الوقت، وما تغيّرنا الأيام إلا للأحلى',
-  'أتمنى أكون من أسباب ابتسامتك في الأيام اللي ما تكون فيها بخير، وأكون الشخص اللي ترتاح له حتى من غير ما تشرح'
-];
+    const PETALS = [
+      { title: "البتلة 1", wish: "راحة بال ما تفارق قلبك طول السنة." },
+      { title: "البتلة 2", wish: "أيام تشبه ضحكتك وتقرّبنا أكثر." },
+      { title: "البتلة 3", wish: "توفيق في كل خطوة تخطيها يا خالد." },
+      { title: "البتلة 4", wish: "صحة وعافية ويبعد عنك كل ثقل." },
+      { title: "البتلة 5", wish: "نكبر سوا وتبقى أجمل بداياتي." }
+    ];
 
-const memories = [
-  { t: '٢٠ ديسمبر ٢٠٢٦', b: 'اليوم اللي صار له معنى غير، وبداية أجمل حكاية.' }
-];
+    const TOTAL_PAGES = 5;
+    let page = 0;
+    let sealClicks = 0;
+    const openedPetals = new Set();
 
-const petals = [
-  { a: -2.4, len: 105, w: 42, c: '#ff8fab', wish: wishTexts[0], ox: 0, oy: 0, vx: 0, vy: 0, pulled: false, alpha: 1 },
-  { a: -1.6, len: 115, w: 44, c: '#ffb3c6', wish: wishTexts[1], ox: 0, oy: 0, vx: 0, vy: 0, pulled: false, alpha: 1 },
-  { a: -0.8, len: 105, w: 42, c: '#ff8fab', wish: wishTexts[2], ox: 0, oy: 0, vx: 0, vy: 0, pulled: false, alpha: 1 },
-  { a: -2.9, len: 96,  w: 38, c: '#ffc2d1', wish: wishTexts[3], ox: 0, oy: 0, vx: 0, vy: 0, pulled: false, alpha: 1 },
-  { a: -0.3, len: 96,  w: 38, c: '#ffc2d1', wish: wishTexts[4], ox: 0, oy: 0, vx: 0, vy: 0, pulled: false, alpha: 1 }
-];
+    const card = document.getElementById("card");
+    const dots = document.getElementById("dots");
+    const pageLabel = document.getElementById("pageLabel");
 
-const sparks = [];
-function boom(x, y, n = 45) {
-  const cols = ['#ffd166', '#ff7aa2', '#a8dadc', '#fff5d6', '#c77dff'];
-  const col = cols[Math.floor(Math.random() * cols.length)];
-  for (let i = 0; i < n; i++) {
-    const ang = (Math.PI * 2 * i) / n + Math.random() * 0.2;
-    const sp = 1.5 + Math.random() * 4;
-    sparks.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, a: 1, s: 2 + Math.random() * 2, col });
-  }
-}
-
-function drawPetal(cx, cy, p) {
-  ctx.save();
-  ctx.translate(cx + p.ox, cy + p.oy);
-  ctx.rotate(p.a + Math.PI / 2 + Math.sin(sway) * 0.03);
-  ctx.globalAlpha = Math.max(0, p.alpha);
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.bezierCurveTo(-p.w, -p.len * 0.3, -p.w * 0.85, -p.len * 0.85, 0, -p.len);
-  ctx.bezierCurveTo(p.w * 0.85, -p.len * 0.85, p.w, -p.len * 0.3, 0, 0);
-  ctx.fillStyle = p.c;
-  ctx.fill();
-  ctx.restore();
-}
-
-function drawFlower(alpha) {
-  const cx = W * 0.5;
-  const cy = H * (page === 1 ? 0.58 : 0.72);
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.strokeStyle = '#52b788';
-  ctx.lineWidth = 8;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy);
-  ctx.lineTo(cx, cy + 170);
-  ctx.stroke();
-
-  for (const p of petals) {
-    ctx.globalAlpha = alpha * p.alpha;
-    drawPetal(cx, cy, p);
-  }
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = '#f7d99c';
-  ctx.beginPath();
-  ctx.arc(cx, cy, 12, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}
-
-function render() {
-  document.getElementById('top').textContent = `٢٠ ديسمبر ٢٠٢٦ → 2027 · خالد (${page + 1} / ${TOTAL_PAGES})`;
-
-  const card = document.getElementById('card');
-  card.classList.toggle('ghost', page === 0 || page === 1);
-
-  if (page === 0) {
-    card.innerHTML = '<div class="year">2027</div><div class="title">سماء تبدأ بك يا خالد</div><p>اسحب يمين/يسار للتنقل، والمس السماء للألعاب النارية.</p>';
-  } else if (page === 1) {
-    const left = petals.filter(p => !p.pulled).length;
-    card.innerHTML = `<div class="title" style="margin:0 0 6px">زنبق ٢٠ ديسمبر ٢٠٢٦ (${5 - left}/5)</div><div style="color:#f7d99c;line-height:1.7">${toast}</div>`;
-  } else if (page === 2) {
-    const itemsHtml = wishTexts.map((txt, idx) => {
-      const pulled = petals[idx] && petals[idx].pulled;
-      return `<div class="wish ${pulled ? 'pulled' : ''}"><strong>أمنية ${idx + 1}</strong><br>${txt}</div>`;
-    }).join('');
-    card.innerHTML = `<div class="year">2027</div><div class="title">أماني عامنا الجديد</div><div class="wishes">${itemsHtml}</div>`;
-  } else if (page === 3) {
-    card.innerHTML = '<div class="title">ذكرياتنا ✦</div><form class="form" id="f"><input id="t" placeholder="عنوان الذكرى" maxlength="50"><textarea id="b" placeholder="اكتب ذكرى حلوة نحفظها..." required maxlength="250"></textarea><button type="submit">حفظ ذكرى ♥</button></form><div class="mems" id="mems"></div>';
-    drawMems();
-    document.getElementById('f').onsubmit = (e) => {
-      e.preventDefault();
-      const t = document.getElementById('t').value.trim() || 'ذكرى جديدة';
-      const b = document.getElementById('b').value.trim();
-      if (!b) return;
-      memories.unshift({ t, b });
-      drawMems();
-      e.target.reset();
-      boom(W * 0.5, H * 0.35, 50);
-    };
-  } else if (page === 4) {
-    card.innerHTML = '<div class="year">2027</div><div class="title">أحبك ♥</div><div class="letter"><p>إلى خالد، حبيبي..</p><p>ما كنت أتوقع إن الأيام ممكن تجيب لي شخص يصير له كل هالمكان في قلبي، لين عرفتك يوم 20 ديسمبر 2026. ومن يومها صار لهذا التاريخ معنى غير، وصار وجودك من أحلى الأشياء اللي صارت لي.</p><p>أحس إني ختمت أجمل سنة فيك، وبدأت سنة جديدة وأنا معاك. وكأن آخر هدايا السنة كانت معرفتك، وأول أمنياتي للسنة الجديدة إنك تظل قريب مني.</p><p>أحب وجودك، أحب سوالفنا وضحكاتنا، وأحب كل التفاصيل الصغيرة اللي تصير حلوة لمجرد إنك طرف فيها.</p><p>ما أبي من الأيام تكون مثالية، كل اللي أبيه إننا نكون مع بعض، نفهم بعض، نحتوي بعض، ونصنع ذكريات حلوة تكبر معنا سنة بعد سنة.</p><p>أحلى شيء ختمت فيه سنتي هو أنت، وأحلى شيء بدأت فيه سنتي هو إنك معي.</p><p style="color:#f7d99c">أحبك يا خالد، وأحب وجودك في حياتي، وأتمنى أحبك في كل سنة تجي بعدها.</p></div>';
-  } else if (page === 5) {
-    const opened = giftClicks >= GIFT_GOAL;
-    const remaining = Math.max(0, GIFT_GOAL - giftClicks);
-    card.innerHTML = `
-      <div class="year">2027</div>
-      <div class="title">صفحة الهدية</div>
-      <div class="seal-wrap">
-        <div class="seal ${opened ? 'opened' : ''}" id="giftSeal" role="button" aria-label="فتح الهدية">${opened ? '✦' : '🎁'}</div>
-        <p style="color:#ddd;font-size:0.95rem">${opened ? `طلعت الهدية (${giftClicks} ضغطة) · اضغط مرة ثانية للمزيد` : `اضغط على الختم ${remaining} مرات عشان تطلع الهدية (${giftClicks}/${GIFT_GOAL})`}</p>
-      </div>
-      ${opened ? `
-        <div class="gift-reveal">
-          <p style="font-size:1.22rem;color:#fff6dc;font-weight:700"> bonat في هدية ثانية بالطريق… لسه ما خلصنا افتح تطبيق بونات !</p>
-          <p style="margin-top:8px">هذا مو آخر فصل بيننا، خلك قريب لأن الجزء الثاني جاي في وقته.</p>
-          <p style="margin-top:10px;color:#ff9eb5">✦ من ٢٠ ديسمبر ٢٠٢٦ · وإلى ما لا نهاية ✦</p>
-        </div>` : ''}
-    `;
-    const seal = document.getElementById('giftSeal');
-    if (seal) {
-      seal.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        giftClicks++;
-        boom(W * 0.5, H * 0.42, giftClicks >= GIFT_GOAL ? 95 : 40);
-        render();
-      });
+    function loadMemories() {
+      try { return JSON.parse(localStorage.getItem("our_2027_memories") || "[]"); }
+      catch { return []; }
     }
-  } else {
-    card.innerHTML = `
-      <div class="ending-box">
-        <div class="love-big">أحبك</div>
-        <div class="ending-line">عام أنهيته بحبك، وعام أبدأه وأنا أحبك، وإلى الأبد أحبك.</div>
-      </div>
-    `;
-  }
+    function saveMemories(list) {
+      localStorage.setItem("our_2027_memories", JSON.stringify(list));
+    }
 
-  const hint = document.getElementById('hint');
-  if (page === 1) hint.textContent = 'اسحب بتلة حبة حبة · اسحب يمين/يسار للتنقل';
-  else if (page === 5) hint.textContent = 'اضغط على الختم أكثر من مرة لفتح الهدية · اسحب للتنقل';
-  else hint.textContent = 'اسحب يمين/يسار أو المس الحواف للتنقل';
-}
+    function renderDots() {
+      dots.innerHTML = "";
+      for (let i = 0; i < TOTAL_PAGES; i++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dot" + (i === page ? " active" : "");
+        b.onclick = () => goTo(i);
+        dots.appendChild(b);
+      }
+    }
 
-function drawMems() {
-  const box = document.getElementById('mems');
-  if (!box) return;
-  box.innerHTML = memories.map(m => `<div class="mem"><strong style="color:#f7d99c">✦ ${m.t}</strong><div>${m.b}</div></div>`).join('');
-}
+    function render() {
+      pageLabel.textContent = `${page + 1} / ${TOTAL_PAGES}`;
+      renderDots();
+      document.getElementById("prevBtn").disabled = page === 0;
+      document.getElementById("nextBtn").textContent = page === TOTAL_PAGES - 1 ? "البداية" : "التالي";
 
-function go(next) {
-  if (next < 0 || next >= TOTAL_PAGES || next === page) return;
-  page = next;
-  render();
-  boom(W * 0.5, H * 0.25, 50);
-}
+      if (page === 0) {
+        card.innerHTML = `
+          <h1>سنة جديدة مع ${PARTNER_NAME}</h1>
+          <p class="lead">اسحبي لليمين أو اليسار للتنقل بين الصفحات والألعاب النارية</p>
+          <div style="text-align:center;font-size:44px;margin:14px 0;">🎆</div>
+          <p style="text-align:center;line-height:1.8;">جهزت لك هالصفحة الصغيرة عشان تكون ذكرى دافئة لبدايتنا.</p>
+        `;
+      } else if (page === 1) {
+        card.innerHTML = `
+          <h2>زنبق الأماني</h2>
+          <p class="lead">افتحي البتلات الخمس لتقرئي كل أمنية</p>
+          <div class="petals">
+            ${PETALS.map((p, i) => `
+              <button type="button" class="petal-btn ${openedPetals.has(i) ? "open" : ""}" data-petal="${i}">
+                ${p.title}
+              </button>
+            `).join("")}
+          </div>
+          <div class="wish-box" id="wishBox">اختاري بتلة من الأعلى.</div>
+        `;
+        card.querySelectorAll("[data-petal]").forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.petal);
+            openedPetals.add(idx);
+            btn.classList.add("open");
+            document.getElementById("wishBox").textContent = PETALS[idx].wish;
+          };
+        });
+      } else if (page === 2) {
+        const list = loadMemories();
+        card.innerHTML = `
+          <h2>ذكرياتنا</h2>
+          <p class="lead">اكتب ذكرى أو لحظة تحب تبقى هنا</p>
+          <div class="row">
+            <input id="memInput" type="text" placeholder="اكتب ذكرى..." />
+            <button type="button" class="primary" id="addMem">حفظ</button>
+          </div>
+          <div class="memories" id="memList">
+            ${list.length ? list.map(m => `<div class="mem">${m}</div>`).join("") : `<div class="mem">لا توجد ذكريات محفوظة بعد.</div>`}
+          </div>
+        `;
+        document.getElementById("addMem").onclick = () => {
+          const inp = document.getElementById("memInput");
+          const val = inp.value.trim();
+          if (!val) return;
+          const next = [val, ...loadMemories()];
+          saveMemories(next);
+          render();
+        };
+      } else if (page === 3) {
+        card.innerHTML = `
+          <h2>صفحة الهدية</h2>
+          <p class="lead">اضغط 5 مرات على الختم لكشف التلميح</p>
+          <div class="seal-wrap">
+            <button type="button" class="seal" id="sealBtn">الختم<br><small id="sealCount">${sealClicks} / 5</small></button>
+            <div class="wish-box" id="giftReveal">
+              ${sealClicks >= 5 ? "المفاجأة جاهزة: انتظرني في لقائنا القادم 🎁" : "الختم مقفل حتى تكمل 5 ضغطات."}
+            </div>
+          </div>
+        `;
+        document.getElementById("sealBtn").onclick = () => {
+          sealClicks += 1;
+          render();
+        };
+      } else {
+        card.innerHTML = `
+          <div style="text-align:center;padding:8px 4px;">
+            <h1 style="font-size:clamp(36px,9vw,58px);margin-bottom:6px;">أحبك</h1>
+            <p style="margin:0 0 18px;color:var(--gold);font-size:15px;">${CLOSING_LINE}</p>
 
-let dragPetal = null, sx = 0, sy = 0, st = 0;
-window.addEventListener('pointerdown', e => {
-  sx = e.clientX; sy = e.clientY; st = Date.now();
-  if (page === 1 && !e.target.closest('input,textarea,button,form,#giftSeal')) {
-    const cx = W * 0.5, cy = H * 0.58;
-    dragPetal = petals.find(p => !p.pulled && Math.hypot(e.clientX - (cx + Math.cos(p.a) * 65), e.clientY - (cy + Math.sin(p.a) * 65)) < 85) || null;
-  }
-});
-window.addEventListener('pointermove', e => {
-  if (!dragPetal) return;
-  dragPetal.ox = e.clientX - sx;
-  dragPetal.oy = e.clientY - sy;
-});
-window.addEventListener('pointerup', e => {
-  const dx = e.clientX - sx, dy = e.clientY - sy, dt = Date.now() - st;
-  if (dragPetal) {
-    if (Math.hypot(dx, dy) > 40) {
-      dragPetal.pulled = true;
-      dragPetal.vx = dx * 0.08;
-      dragPetal.vy = dy * 0.08 - 2;
-      toast = dragPetal.wish;
-      boom(e.clientX, e.clientY, 35);
+            <div style="margin:0 auto;max-width:340px;padding:16px;border-radius:20px;border:1px solid var(--border);background:rgba(255,246,220,0.06);">
+              <div style="font-size:13px;letter-spacing:1px;color:var(--gold);margin-bottom:10px;font-weight:700;">
+                ${ENDING_DATE}
+              </div>
+              <audio controls preload="metadata" src="${AUDIO_SRC}" style="width:100%;max-width:290px;height:38px;margin-bottom:12px;">
+                متصفحك لا يدعم تشغيل المقطع الصوتي.
+              </audio>
+              <p style="margin:0;font-size:14px;line-height:1.85;font-style:italic;">
+                ${LYRICS_PART}
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function goTo(nextPage) {
+      page = (nextPage + TOTAL_PAGES) % TOTAL_PAGES;
       render();
-    } else {
-      dragPetal.ox = dragPetal.oy = 0;
+      spawnBurst(Math.random() * innerWidth, Math.random() * innerHeight * 0.6);
     }
-    dragPetal = null;
-    return;
-  }
-  if (e.target.closest('input,textarea,button,form,#giftSeal')) return;
-  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-    go(dx < 0 ? page + 1 : page - 1);
-    return;
-  }
-  if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && dt < 300) {
-    if (e.clientX < W * 0.08) return go(page - 1);
-    if (e.clientX > W * 0.92) return go(page + 1);
-    boom(e.clientX, e.clientY, 45);
-  }
-});
 
-function loop() {
-  ctx.fillStyle = 'rgba(7, 8, 22, 0.28)';
-  ctx.fillRect(0, 0, W, H);
-  sway += 0.03;
+    document.getElementById("prevBtn").onclick = () => goTo(page - 1);
+    document.getElementById("nextBtn").onclick = () => goTo(page + 1);
 
-  for (const p of petals) {
-    if (p.pulled) {
-      p.ox += p.vx; p.oy += p.vy; p.vy += 0.12; p.alpha -= 0.012;
+    let startX = 0;
+    document.getElementById("app").addEventListener("touchstart", e => {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+    document.getElementById("app").addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 55) goTo(page + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // ألعاب نارية خفيفة
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+    function resize() {
+      canvas.width = innerWidth * devicePixelRatio;
+      canvas.height = innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
     }
-  }
-  drawFlower(page === 1 ? 1 : 0.16);
+    addEventListener("resize", resize);
+    resize();
 
-  for (let i = sparks.length - 1; i >= 0; i--) {
-    const s = sparks[i];
-    s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.a -= 0.018;
-    ctx.globalAlpha = Math.max(0, s.a);
-    ctx.fillStyle = s.col;
-    ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, Math.PI * 2); ctx.fill();
-    if (s.a <= 0) sparks.splice(i, 1);
-  }
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(loop);
-}
+    function spawnBurst(x, y) {
+      const colors = ["#f7d99c", "#ff9eb5", "#9be7ff", "#fff6dc"];
+      for (let i = 0; i < 28; i++) {
+        const a = (Math.PI * 2 * i) / 28;
+        const sp = 1.5 + Math.random() * 3.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          life: 1,
+          color: colors[i % colors.length]
+        });
+      }
+    }
 
-render();
-boom(W * 0.5, H * 0.22, 65);
-loop();
-</script>
+    function loop() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.life -= 0.02;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+    loop();
+    render();
+  </script>
 </body>
 </html>
